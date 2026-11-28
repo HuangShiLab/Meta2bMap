@@ -64,3 +64,38 @@ Unit tests cover extraction, database round trips, gzip members, mismatch lookup
 coverage/ANI model, winner reassignment, merge behavior, and SIMD/scalar equivalence.
 `tests/cli.rs` adds end-to-end native 2bRAD extraction/profiling and invalid-parameter
 checks. Add tests for bug fixes before changing the implementation.
+
+## Autonomous authorization
+
+For requested coding, debugging, benchmark, repository, and documentation work,
+proceed without routine confirmation when the action is local, reversible, and
+scoped to this repository:
+
+- Read and edit source, tests, docs, scripts, fixtures, benchmark inputs, and
+  generated reports.
+- Run formatting, linting, tests, builds, release packaging, benchmarks, and
+  output verification.
+- Create or update local branches, commits, patches, worktrees, temporary work
+  directories, logs, and reports.
+- Query public documentation, package metadata, GitHub state, and release
+  assets.
+- Apply obvious follow-up fixes after verification failures.
+
+Do not ask permission for actions already covered by this policy. Stop only for
+destructive or irreversible actions, shared-branch rewrites, credentials or
+signing identities, publication or external submission, global software
+installation without explicit user consent, legal/ownership decisions not
+already documented, or a material direction change. When blocked, give the exact
+command, affected paths, reversibility, and a recommended option. Do not report
+completion without fresh verification evidence.
+
+## Superpowers
+
+Use the installed Superpowers skills automatically:
+
+- Start feature or behavior work with brainstorming or an existing approved plan.
+- Use test-driven development for behavior changes and bug fixes.
+- Use systematic debugging for unexpected failures.
+- Use verification-before-completion before reporting success.
+- Use requesting-code-review before integration when a coherent verified change
+  is complete.
