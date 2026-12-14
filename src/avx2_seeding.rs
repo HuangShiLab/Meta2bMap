@@ -3,6 +3,8 @@ use std::arch::x86_64::*;
 
 #[inline]
 #[target_feature(enable = "avx2")]
+/// # Safety
+/// The caller must ensure AVX2 instructions are supported by the CPU.
 pub unsafe fn mm_hash256(kmer: __m256i) -> __m256i {
     let mut key = kmer;
     let s1 = _mm256_slli_epi64(key, 21);
@@ -25,7 +27,7 @@ pub unsafe fn mm_hash256(kmer: __m256i) -> __m256i {
     let s6 = _mm256_slli_epi64(key, 31);
     key = _mm256_add_epi64(key, s6);
 
-    return key;
+    key
 }
 
 // ---- 与 sketch::extract_kmers / extract_kmers_positions 逐位等价的 AVX2 版本 ----
@@ -46,6 +48,8 @@ unsafe fn hash_lt_threshold(hash: __m256i, threshold: u64) -> [i64; 4] {
 }
 
 #[target_feature(enable = "avx2")]
+/// # Safety
+/// The caller must ensure AVX2 instructions are supported by the CPU.
 pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usize, k: usize) {
     if string.len() < k {
         return;
@@ -61,8 +65,8 @@ pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usi
     let threshold = u64::MAX / (c as u64);
 
     // 初始化前 k-1 个核苷酸
-    for i in 0..k - 1 {
-        let nuc_f = crate::sketch::BYTE_TO_SEQ[string[i] as usize] as u64;
+    for &nuc_byte in string.iter().take(k - 1) {
+        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte as usize] as u64;
         if nuc_f >= 4 {
             return; // 跳过包含无效核苷酸的序列
         }
@@ -77,9 +81,8 @@ pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usi
     let mut nbuf = 0usize;
 
     // 滑动窗口提取k-mers
-    for i in k - 1..len {
-        let nuc_byte = string[i] as usize;
-        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte] as u64;
+    for &nuc_byte in &string[(k - 1)..len] {
+        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte as usize] as u64;
         if nuc_f >= 4 {
             continue; // 跳过无效核苷酸
         }
@@ -126,6 +129,8 @@ pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usi
 }
 
 #[target_feature(enable = "avx2")]
+/// # Safety
+/// The caller must ensure AVX2 instructions are supported by the CPU.
 pub unsafe fn extract_kmers_positions_avx2(
     string: &[u8],
     kmer_vec: &mut Vec<(usize, usize, u64)>,
@@ -147,8 +152,8 @@ pub unsafe fn extract_kmers_positions_avx2(
     let threshold = u64::MAX / (c as u64);
 
     // 初始化前 k-1 个核苷酸
-    for i in 0..k - 1 {
-        let nuc_f = crate::sketch::BYTE_TO_SEQ[string[i] as usize] as u64;
+    for &nuc_byte in string.iter().take(k - 1) {
+        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte as usize] as u64;
         if nuc_f >= 4 {
             return; // 跳过包含无效核苷酸的序列
         }
@@ -164,9 +169,8 @@ pub unsafe fn extract_kmers_positions_avx2(
     let mut nbuf = 0usize;
 
     // 滑动窗口提取k-mers
-    for i in k - 1..len {
-        let nuc_byte = string[i] as usize;
-        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte] as u64;
+    for (i, &nuc_byte) in string.iter().enumerate().skip(k - 1) {
+        let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte as usize] as u64;
         if nuc_f >= 4 {
             continue; // 跳过无效核苷酸
         }
