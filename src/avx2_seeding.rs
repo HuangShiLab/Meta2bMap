@@ -61,7 +61,6 @@ pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usi
     let reverse_shift_dist = 2 * (k - 1);
     let mask = u64::MAX >> (std::mem::size_of::<u64>() * 8 - 2 * k);
     let rev_mask = !(3 << (2 * k - 2));
-    let len = string.len();
     let threshold = u64::MAX / (c as u64);
 
     // 初始化前 k-1 个核苷酸
