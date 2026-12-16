@@ -80,7 +80,7 @@ pub unsafe fn extract_kmers_avx2(string: &[u8], kmer_vec: &mut Vec<Hash>, c: usi
     let mut nbuf = 0usize;
 
     // 滑动窗口提取k-mers
-    for &nuc_byte in &string[(k - 1)..len] {
+    for &nuc_byte in &string[(k - 1)..] {
         let nuc_f = crate::sketch::BYTE_TO_SEQ[nuc_byte as usize] as u64;
         if nuc_f >= 4 {
             continue; // 跳过无效核苷酸
@@ -147,7 +147,6 @@ pub unsafe fn extract_kmers_positions_avx2(
     let reverse_shift_dist = 2 * (k - 1);
     let mask = u64::MAX >> (std::mem::size_of::<u64>() * 8 - 2 * k);
     let rev_mask = !(3 << (2 * k - 2));
-    let len = string.len();
     let threshold = u64::MAX / (c as u64);
 
     // 初始化前 k-1 个核苷酸
