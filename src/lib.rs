@@ -1,4 +1,4 @@
-//! Meta2bMap library implementation.
+//! meta2bmap library implementation.
 //!
 //! The CLI binary is a thin wrapper around these modules.
 

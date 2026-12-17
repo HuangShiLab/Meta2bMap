@@ -620,8 +620,8 @@ fn view_sp(reader: BufReader<File>, file_path: &str) -> Result<ViewResult> {
         });
     }
 
-    // If Meta2bMap format parsing fails, attempt sylph format.
-    println!("Meta2bMap format failed, attempting sylph format...");
+    // If meta2bmap format parsing fails, attempt sylph format.
+    println!("meta2bmap format failed, attempting sylph format...");
     Err(anyhow::anyhow!(
         "File format not recognized. This file may be in sylph format or corrupted."
     ))

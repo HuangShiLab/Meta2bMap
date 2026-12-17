@@ -1,4 +1,4 @@
-//! Meta2bMap command-line entry point.
+//! meta2bmap command-line entry point.
 
 use anyhow::Result;
 use clap::Parser;

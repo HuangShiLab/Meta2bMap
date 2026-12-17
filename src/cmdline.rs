@@ -31,7 +31,7 @@ pub enum Mode {
     ///Inspect extracted .db and .sp files.
     #[clap(arg_required_else_help = true, display_order = 5)]
     Inspect(InspectArgs),
-    /// View sketched .db and .sp files (Meta2bMap sketch format).
+    /// View sketched .db and .sp files (meta2bmap sketch format).
     #[clap(arg_required_else_help = true, display_order = 6)]
     View(ViewArgs),
     ///Mark unique (taxa-specific) tags in .db files.
@@ -668,7 +668,7 @@ pub struct ProfileArgs {
 
 #[derive(Args)]
 pub struct ViewArgs {
-    #[clap(num_args=1.., help = "Pre-sketched *.db/*.sp files (Meta2bMap sketch format).")]
+    #[clap(num_args=1.., help = "Pre-sketched *.db/*.sp files (meta2bmap sketch format).")]
     pub files: Vec<String>,
     #[clap(
         short = 'o',

@@ -1,6 +1,6 @@
-# Meta2bMap — Agent Guide
+# meta2bmap — Agent Guide
 
-Meta2bMap is a Rust CLI for coverage-adjusted ANI queries and taxonomic profiling of
+meta2bmap is a Rust CLI for coverage-adjusted ANI queries and taxonomic profiling of
 native 2bRAD and shotgun metagenomic data. It supports restriction-enzyme tag extraction,
 multi-enzyme databases, a sylph-style k-mer sketch mode for controlled benchmarking, and
 ANI/profiling inference.
